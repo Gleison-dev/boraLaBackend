@@ -68,6 +68,20 @@ const updateEmail = async (req, res) => {
   }
 };
 
+const updatePassword = async (req, res) => {
+  try {
+    const { id } = req.query;
+    const { newPassword } = req.body;
+    const user = await instanceUserService.updatePasswordService(
+      id,
+      newPassword,
+    );
+    return res.status(201).json({ user });
+  } catch (error) {
+    return res.status(error.status || 500).json({ message: error.message });
+  }
+};
+
 const deleteUser = async (req, res) => {
   try {
     const { id } = req.query;
@@ -86,5 +100,6 @@ export {
   getAllUsers,
   getUserById,
   updateEmail,
+  updatePassword,
   deleteUser,
 };
