@@ -86,16 +86,18 @@ class UserService {
     return user;
   }
 
-  // ATUALIZAR O USUÁRIO (NOME, EMAIL, PASSWORD, ETC)
-  async updateUserService(id, data) {
+  // ATUALIZAR O EMAIL
+  async updateEmailService(id, newEmail) {
     const user = await UserEntity.findByPk(id);
     if (!user) {
-      const error = new Error(`Usuário ${ERRORS.NOT_FOUND}`);
-      error.status = 404;
+      const error = new Error(`${ERRORS.NOT_FOUND}`);
+      error.status = 409;
       throw error;
     }
-    await user.update(data);
-    return `Usuário ${SUCESS.UPDATE}`;
+    user.email = newEmail;
+    await user.save();
+
+    return `E-mail ${SUCESS.UPDATE}`;
   }
 
   // DELETAR USUÁRIO (PRECISA DO ID E DA SENHA)
