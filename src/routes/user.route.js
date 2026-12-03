@@ -4,7 +4,8 @@ import {
   me,
   getAllUsers,
   getUserById,
-  updateUser,
+  updateEmail,
+  updatePassword,
   deleteUser,
 } from "../controllers/user.controller.js";
 import { Router } from "express";
@@ -27,8 +28,11 @@ userRouter.get("/users", authMiddleware, getAllUsers);
 // LISTAR USUARIO POR ID
 userRouter.get("/userById", authMiddleware, getUserById);
 
-// EDITAR USUÁRIO (Fazer a função de alterar a senha a parte)
-userRouter.put("/editUser", authMiddleware, updateUser);
+// EDITAR EMAIL
+userRouter.patch("/editEmail", authMiddleware, updateEmail);
+
+// EDITAR SENHA
+userRouter.patch("/editPassword", authMiddleware, updatePassword);
 
 // DELETAR USUÁRIO
 userRouter.delete("/deleteUser", authMiddleware, deleteUser);
