@@ -57,11 +57,11 @@ const getUserById = async (req, res) => {
   }
 };
 
-const updateUser = async (req, res) => {
+const updateEmail = async (req, res) => {
   try {
     const { id } = req.query;
-    const { ...data } = req.body;
-    const user = await instanceUserService.updateUserService(id, data);
+    const { newEmail } = req.body;
+    const user = await instanceUserService.updateEmailService(id, newEmail);
     return res.status(201).json({ user });
   } catch (error) {
     return res.status(error.status || 500).json({ message: error.message });
@@ -85,6 +85,6 @@ export {
   me,
   getAllUsers,
   getUserById,
-  updateUser,
+  updateEmail,
   deleteUser,
 };
