@@ -90,7 +90,7 @@ class UserService {
   async updateEmailService(id, newEmail) {
     const user = await UserEntity.findByPk(id);
     if (!user) {
-      const error = new Error(`${ERRORS.NOT_FOUND}`);
+      const error = new Error(`Usuário ${ERRORS.NOT_FOUND}`);
       error.status = 409;
       throw error;
     }
@@ -98,6 +98,21 @@ class UserService {
     await user.save();
 
     return `E-mail ${SUCESS.UPDATE}`;
+  }
+
+  // ATUALIZAR A SENHA
+  async updatePasswordService(id, newPassword) {
+    const user = await UserEntity.findByPk(id);
+    if (!user) {
+      const error = new Error(`Usuário ${ERRORS.NOT_FOUND}`);
+      error.status = 409;
+      throw error;
+    }
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    user.password = hashedPassword;
+    await user.save();
+
+    return `Senha ${SUCESS.UPDATE}`;
   }
 
   // DELETAR USUÁRIO (PRECISA DO ID E DA SENHA)
