@@ -48,7 +48,7 @@ const getEventById = async (req, res) => {
 
 const getEventByName = async (req, res) => {
   try {
-    const { name } = req.body;
+    const { name } = req.query;
     const event = await instanceEventService.getEventByName(name);
     return res.status(201).json({ event });
   } catch (error) {
