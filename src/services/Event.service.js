@@ -18,8 +18,10 @@ class EventService {
     status,
   ) {
     const verifyEventExists = await EventEntity.findOne({
-      title,
-      date,
+      where: {
+        title,
+        date,
+      },
     });
     if (verifyEventExists) {
       const error = new Error(`Evento ${ERRORS.ALREADY_EXISTS}`);
