@@ -19,6 +19,7 @@ class EventService {
   ) {
     const verifyEventExists = await EventEntity.findOne({
       where: {
+        userId,
         title,
         date,
       },
