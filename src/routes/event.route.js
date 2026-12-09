@@ -2,6 +2,7 @@ import {
   createEvent,
   getAllEvents,
   getEventById,
+  getEventByName,
   updateEvent,
   deleteEvent,
 } from "../controllers/event.controller.js";
@@ -19,6 +20,9 @@ eventRouter.get("/events", getAllEvents);
 
 // ROTA PARA LISTAR EVENTOS POR ID
 eventRouter.get("/eventById", authMiddleware, getEventById);
+
+// ROTA PARA LISTAR EVENTOS POR NOME
+eventRouter.get("/eventByName", getEventByName);
 
 // ROTA PARA ATUALIZAR ATUALIZAR EVENTO
 eventRouter.put("/editEvent", authMiddleware, updateEvent);
