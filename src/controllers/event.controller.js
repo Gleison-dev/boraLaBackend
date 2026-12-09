@@ -46,6 +46,16 @@ const getEventById = async (req, res) => {
   }
 };
 
+const getEventByName = async (req, res) => {
+  try {
+    const { name } = req.body;
+    const event = await instanceEventService.getEventByName(name);
+    return res.status(201).json({ event });
+  } catch (error) {
+    return res.status(error.status || 500).json({ message: error.message });
+  }
+};
+
 // ATUALIZAR EVENTO
 const updateEvent = async (req, res) => {
   try {
@@ -81,4 +91,11 @@ const deleteEvent = async (req, res) => {
 };
 
 // EXPORTANDO OS CONTROLADORES PARA AS ROTAS
-export { createEvent, getAllEvents, getEventById, updateEvent, deleteEvent };
+export {
+  createEvent,
+  getAllEvents,
+  getEventById,
+  getEventByName,
+  updateEvent,
+  deleteEvent,
+};
