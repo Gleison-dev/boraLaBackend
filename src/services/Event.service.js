@@ -2,6 +2,7 @@ import { ERRORS, SUCESS } from "../shared/messages.shared.js";
 import { EventEntity } from "../entities/event.entity.js";
 import { UserEntity } from "../entities/user.entity.js";
 import bcrypt from "bcrypt";
+import { Op } from "sequelize";
 
 class EventService {
   // CADASTRAR EVENTO
@@ -57,6 +58,22 @@ class EventService {
       throw error;
     }
     return event;
+  }
+
+  async getEventByName(name) {
+    const events = await EventEntity.findAll({
+      where: {
+        name: { [Op.iLike]: `%${name}%` },
+      },
+      order: [["name", "ASC"]],
+      limit: 20,
+    });
+    if (events.length === 0) {
+      const error = new Error(`Evento ${ERRORS.NOT_FOUND}`);
+      error.status = 404;
+      throw error;
+    }
+    return events;
   }
 
   // ATUALIZAR EVENTO (NOME, DESCRIÇÃO, DATA, HORA, ETC)
