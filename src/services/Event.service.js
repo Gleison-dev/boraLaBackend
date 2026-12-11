@@ -62,10 +62,10 @@ class EventService {
     return event;
   }
 
-  async getEventByName(name) {
+  async getEventByName(title) {
     const events = await EventEntity.findAll({
       where: {
-        name: { [Op.iLike]: `%${name}%` },
+        title: { [Op.iLike]: `%${title}%` },
       },
       order: [["name", "ASC"]],
       limit: 20,
