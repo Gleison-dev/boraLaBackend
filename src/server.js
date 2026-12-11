@@ -13,8 +13,6 @@ app.use(cors());
 app.use(express.json());
 app.use(router);
 
-await sequelize.sync();
-
 app.listen(port, () => {
   testConnection();
   console.log("Servidor rodando!");
