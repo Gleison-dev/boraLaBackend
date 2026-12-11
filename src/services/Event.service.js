@@ -67,7 +67,7 @@ class EventService {
       where: {
         title: { [Op.iLike]: `%${title}%` },
       },
-      order: [["name", "ASC"]],
+      order: [["title", "ASC"]],
       limit: 20,
     });
     if (events.length === 0) {
